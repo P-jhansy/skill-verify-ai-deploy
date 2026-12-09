@@ -1,1 +1,13 @@
-res
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analysis · Skill Verify AI</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><main class="card"><p class="eyebrow">ANALYSIS RESULT</p><h1>Skill match: {{ match_percent }}%</h1>
+<p>{{ matched_skills|length }} of {{ total_skills }} required skills found in the submitted text.</p>
+<div class="grid"><section><h2>Matched skills</h2>{% if matched_skills %}<ul>{% for skill in matched_skills %}<li>{{ skill }}</li>{% endfor %}</ul>{% else %}<p>None found.</p>{% endif %}</section>
+<section><h2>Skills to review</h2>{% if unmatched_skills %}<ul>{% for skill in unmatched_skills %}<li>{{ skill }}</li>{% endfor %}</ul>{% else %}<p>All listed skills matched.</p>{% endif %}</section></div>
+<h2>GitHub public profile check</h2>
+{% if github_ok and github_info is mapping %}<p><strong>@{{ github_info.username }}</strong> · {{ github_info.public_repos }} public repositories · {{ github_info.followers }} followers</p>
+<p>Detected repository languages: {{ github_info.languages|join(", ") if github_info.languages else "Not available" }}</p>
+{% else %}<p>{{ github_info }}</p>{% endif %}
+<p class="note">This is a basic screening aid, not proof of skill or identity. Keyword matches can produce false positives and should be reviewed by a human.</p>
+<a class="button secondary" href="/">Analyze another profile</a></main></body></html>
