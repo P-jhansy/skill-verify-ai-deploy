@@ -1,1 +1,12 @@
-ind
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill Verify AI · Demo</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><main class="card"><p class="eyebrow">PORTFOLIO PROJECT DEMO</p><h1>Skill Verify AI</h1>
+<p>Compare skills listed in a plain-text resume with a job's required skills and inspect public GitHub profile metadata.</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form action="/verify" method="post" enctype="multipart/form-data">
+<label>Resume (.txt)<input type="file" name="resume" accept=".txt,text/plain" required></label>
+<label>GitHub profile URL<input type="url" name="github" placeholder="https://github.com/username" required></label>
+<label>Required skills (comma-separated)<input name="skills" placeholder="python, flask, sql" required></label>
+<button type="submit">Analyze profile</button></form>
+<p class="note">Demo limitation: this version performs transparent keyword matching and reads public GitHub profile/repository metadata. It does not claim to detect fake credentials or calculate plagiarism.</p></main></body></html>
